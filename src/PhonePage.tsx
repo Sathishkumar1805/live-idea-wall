@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { supabase } from './supabase'
 import { usePostScores } from './usePostScores'
@@ -81,7 +82,10 @@ export default function PhonePage() {
 
   return (
     <main className="phone">
-      <h1>Live Idea Wall</h1>
+      <header className="phone-header">
+        <h1>Live Idea Wall</h1>
+        <Link to="/about" className="about-link">About this app →</Link>
+      </header>
       {authError && (
         <p className="error">Sign-in failed: {authError}</p>
       )}
